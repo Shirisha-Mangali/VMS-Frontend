@@ -1,0 +1,45 @@
+{
+  "permissions": {
+    "additionalDirectories": ["D:/VMS/VMS-Backend"],
+    "deny": [
+      "Edit(//d/VMS/VMS-Backend/**)",
+      "Write(//d/VMS/VMS-Backend/**)",
+      "Read(//d/VMS/VMS-Backend/.env)",
+      "Read(//d/VMS/VMS-Backend/.env.*)",
+      "Read(.env)",
+      "Read(.env.*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(git merge:*)",
+      "Bash(npx drizzle-kit:*)",
+      "Bash(drizzle-kit:*)",
+      "Bash(node src/seeders/seed.js:*)",
+      "Bash(node src/seeders/visitCategories.seed.js:*)"
+    ],
+    "ask": ["Bash(npm install:*)", "Bash(npm i:*)", "Bash(npm add:*)"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/block-backend-writes.sh"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/frontend-check.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
